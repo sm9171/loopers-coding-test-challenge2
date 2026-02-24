@@ -1,0 +1,32 @@
+import java.io.*;
+import java.util.StringTokenizer;
+
+class Main {
+    public static void main(String[] args) throws IOException {
+        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+        BufferedWriter bw = new BufferedWriter(new OutputStreamWriter(System.out));
+        int result = 0;
+        int num = Integer.parseInt(br.readLine());
+
+        int[] A = new int[num];
+        int[] D = new int[num];
+        StringTokenizer st = new StringTokenizer(br.readLine());
+
+        for (int i = 0; i < num; i++) {
+            A[i] = Integer.parseInt(st.nextToken());
+            D[i] = 1;
+        }
+
+        for (int i = 0; i < num; i++) {
+            for (int j = 0; j < i; j++) {
+                if (A[j] > A[i]) {
+                    D[i] = Math.max(D[i], D[j] + 1);
+                }
+            }
+            result = Math.max(result, D[i]);
+        }
+        bw.write(result + "");
+        bw.flush();
+        bw.close();
+    }
+}
